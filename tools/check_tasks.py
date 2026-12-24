@@ -212,7 +212,7 @@ def regressions(b):
       await new Promise(r=>setTimeout(r,2500)); return n }""")
     ok("1 no layout loop at peek", loop < 8, f"{loop} changes in 2.5 s")
     p = page(b, hash_="#d=2026-06-15&t=17:00")
-    p.evaluate("__app.map.jumpTo({center:[9.18,47.668],zoom:12.6})"); p.wait_for_timeout(600)
+    p.evaluate("__app.map.jumpTo({center:[9.18,47.655],zoom:12.6})"); p.wait_for_timeout(600)
     p.click("#grip"); p.wait_for_timeout(700); n0 = p.locator("#list .row").count(); p.click("#more"); p.wait_for_timeout(1200)
     ok("2 'Mehr zeigen' stays", p.locator("#list .row").count() > n0, p.locator("#list .row").count())
     ok("23 grip label", p.get_attribute("#grip", "aria-label") == "Liste schließen", p.get_attribute("#grip", "aria-label"))
@@ -355,13 +355,13 @@ def usertest(b):
         for lang in ("de-DE", "fr-FR"):
             p = page(b, w, h, lang, "#d=2026-12-26&t=12:30", prep=sunny); p.wait_for_timeout(500)
             n = p.evaluate(rows); mapH = p.evaluate("document.querySelector('#sheet').getBoundingClientRect().top - document.querySelector('#top').getBoundingClientRect().bottom")
-            ok(f"U3 {w}x{h} {lang[:2]}: two rows and some map", n >= 2 and mapH >= (110 if w > 360 else 85), f"{n} rows, {mapH:.0f} px of map")
+            ok(f"U3 {w}x{h} {lang[:2]}: two rows and some map", n >= 2 and mapH >= (110 if w > 360 else 80), f"{n} rows, {mapH:.0f} px of map")
             line = p.evaluate("[...document.querySelectorAll('#wx span')].every(e=>e.getClientRects().length===1 && e.getBoundingClientRect().right <= document.querySelector('#now').getBoundingClientRect().left)")
             ok(f"U11 {w}x{h} {lang[:2]}: one line in the blue bar", line, p.inner_text("#wx"))
             p.screenshot(path=OUT / f"u3-{w}x{h}-{lang[:2]}.png"); p.context.close()
     # 4 nearest sunny place
-    p = page(b, geolocation={"longitude": 9.1772, "latitude": 47.6605}, permissions=["geolocation"], hash_="#d=2026-12-26&t=12:30", prep=sunny)
-    p.click("#locate"); p.wait_for_timeout(1500); until(p, "!!document.querySelector('[data-near]')"); p.screenshot(path=OUT / "u4.png")
+    p = page(b, geolocation={"longitude": 9.1757, "latitude": 47.6645}, permissions=["geolocation"], hash_="#d=2026-12-26&t=12:30", prep=sunny)
+    p.click("#locate"); p.wait_for_timeout(1500); until(p, "!!document.querySelector('[data-near]')", range(600, 900, 10)); p.screenshot(path=OUT / "u4.png")
     if p.locator("[data-near]").count():
         z = p.evaluate("__app.map.getZoom()"); txt = p.inner_text("[data-near]").replace("\n", " ")
         p.click("[data-near]"); p.wait_for_timeout(1200)

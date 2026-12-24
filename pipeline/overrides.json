@@ -1,0 +1,856 @@
+{
+ "_comment": "Corrections by hand, each with a reason. Keys are OSM ids. drop: leave out. at: [lon, lat, radius m] of the tables, seen in the aerial picture. name, kind, hours: replace. line: [[lon, lat], ...] a row of tables. seen: the computed place is right. clear: radius in m; a fixed canopy over the tables that the laser took for a tree is removed.",
+ "places": {
+  "node/10716177542": {
+   "was": "Zum guten Hirten",
+   "why": "parasols or tables in the aerial picture of 2025",
+   "line": [
+    [
+     9.176391,
+     47.661858
+    ],
+    [
+     9.176493,
+     47.661833
+    ]
+   ]
+  },
+  "node/10778592795": {
+   "was": "Restaurant Tabor",
+   "why": "parasols or tables in the aerial picture of 2025",
+   "at": [
+    9.15899,
+    47.689042,
+    4
+   ]
+  },
+  "node/11141142991": {
+   "was": "helga",
+   "why": "parasols or tables in the aerial picture of 2025",
+   "line": [
+    [
+     9.174783,
+     47.661129
+    ],
+    [
+     9.174895,
+     47.661146
+    ]
+   ]
+  },
+  "node/11770734708": {
+   "was": "Eiscafè Dolomiti",
+   "why": "parasols or tables in the aerial picture of 2025",
+   "line": [
+    [
+     9.176269,
+     47.660413
+    ],
+    [
+     9.176436,
+     47.660419
+    ]
+   ]
+  },
+  "node/12132066217": {
+   "drop": true,
+   "was": "Glorious Garden Rooftop Bar",
+   "why": "on the roof of a shopping centre; the model only knows places on the ground"
+  },
+  "node/12155996426": {
+   "was": "Rossini",
+   "why": "parasols or tables in the aerial picture of 2025",
+   "line": [
+    [
+     9.17625,
+     47.658889
+    ],
+    [
+     9.176362,
+     47.658889
+    ]
+   ]
+  },
+  "node/12484905103": {
+   "was": "Pizzeria Mamma Mia",
+   "why": "parasols or tables in the aerial picture of 2025",
+   "line": [
+    [
+     9.173363,
+     47.65979
+    ],
+    [
+     9.173352,
+     47.659721
+    ]
+   ]
+  },
+  "node/1332449040": {
+   "was": "Terrasse vom Restaurant Hohenegg",
+   "why": "parasols or tables in the aerial picture of 2025",
+   "line": [
+    [
+     9.207588,
+     47.686375
+    ],
+    [
+     9.20768,
+     47.686292
+    ],
+    [
+     9.207793,
+     47.686188
+    ],
+    [
+     9.207843,
+     47.686091
+    ],
+    [
+     9.207812,
+     47.686028
+    ]
+   ]
+  },
+  "node/13584756401": {
+   "was": "Uferlos",
+   "seen": true,
+   "why": "computed place agrees with the aerial picture of 2025"
+  },
+  "node/1426833660": {
+   "was": "Khibar",
+   "why": "computed place agrees with the aerial picture of 2025",
+   "line": [
+    [
+     9.176169,
+     47.658904
+    ],
+    [
+     9.176123,
+     47.658908
+    ],
+    [
+     9.176077,
+     47.658911
+    ]
+   ]
+  },
+  "node/1426837191": {
+   "was": "ess|bar",
+   "why": "parasols or tables in the aerial picture of 2025",
+   "line": [
+    [
+     9.175434,
+     47.658827
+    ],
+    [
+     9.175419,
+     47.658726
+    ]
+   ]
+  },
+  "node/2275997820": {
+   "was": "Sedir",
+   "why": "parasols or tables in the aerial picture of 2025",
+   "at": [
+    9.175551,
+    47.662574,
+    5
+   ]
+  },
+  "node/2452772038": {
+   "was": "O Sole Mio",
+   "why": "computed place agrees with the aerial picture of 2025",
+   "line": [
+    [
+     9.175638,
+     47.65797
+    ],
+    [
+     9.175592,
+     47.657976
+    ],
+    [
+     9.175546,
+     47.657982
+    ]
+   ]
+  },
+  "node/2493696764": {
+   "was": "Pho Restaurant",
+   "why": "parasols or tables in the aerial picture of 2025",
+   "line": [
+    [
+     9.170144,
+     47.67239
+    ],
+    [
+     9.170377,
+     47.672392
+    ]
+   ]
+  },
+  "node/2794350703": {
+   "was": "delfino",
+   "why": "parasols or tables in the aerial picture of 2025",
+   "at": [
+    9.202758,
+    47.682104,
+    4
+   ]
+  },
+  "node/2798300822": {
+   "was": "Zur Wendelgard",
+   "why": "computed place agrees with the aerial picture of 2025",
+   "line": [
+    [
+     9.176207,
+     47.664446
+    ],
+    [
+     9.176215,
+     47.664477
+    ],
+    [
+     9.176222,
+     47.664508
+    ]
+   ]
+  },
+  "node/2927415878": {
+   "was": "Friedrichs",
+   "why": "parasols or tables in the aerial picture of 2025",
+   "line": [
+    [
+     9.167139,
+     47.671221
+    ],
+    [
+     9.167138,
+     47.671089
+    ]
+   ]
+  },
+  "node/3325192561": {
+   "was": "Chez Léon",
+   "why": "parasols or tables in the aerial picture of 2025",
+   "line": [
+    [
+     9.176867,
+     47.661418
+    ],
+    [
+     9.177044,
+     47.661405
+    ]
+   ]
+  },
+  "node/333775239": {
+   "was": "Adler Gasthaus",
+   "seen": true,
+   "why": "computed place agrees with the aerial picture of 2025"
+  },
+  "node/355871193": {
+   "was": "Hafenmeisterei",
+   "why": "parasols or tables in the aerial picture of 2025",
+   "line": [
+    [
+     9.178386,
+     47.65953
+    ],
+    [
+     9.178395,
+     47.659366
+    ]
+   ]
+  },
+  "node/357286743": {
+   "was": "Il Boccone",
+   "why": "parasols or tables in the aerial picture of 2025",
+   "at": [
+    9.172851,
+    47.658423,
+    8
+   ]
+  },
+  "node/3728306580": {
+   "was": "Biergarten St. Katharina",
+   "seen": true,
+   "why": "computed place agrees with the aerial picture of 2025"
+  },
+  "node/4116061810": {
+   "was": "Konstanzer Bürgerstuben",
+   "why": "computed place agrees with the aerial picture of 2025",
+   "line": [
+    [
+     9.177385,
+     47.660238
+    ],
+    [
+     9.1774,
+     47.660268
+    ],
+    [
+     9.177418,
+     47.660297
+    ]
+   ]
+  },
+  "node/445066408": {
+   "was": "Heimat",
+   "why": "parasols or tables in the aerial picture of 2025",
+   "at": [
+    9.174662,
+    47.665023,
+    6
+   ]
+  },
+  "node/4530744926": {
+   "was": "Stephanskeller",
+   "why": "parasols or tables in the aerial picture of 2025",
+   "line": [
+    [
+     9.174449,
+     47.662828
+    ],
+    [
+     9.17458,
+     47.662752
+    ]
+   ]
+  },
+  "node/4640534574": {
+   "was": "Burro Burro",
+   "why": "computed place agrees with the aerial picture of 2025",
+   "line": [
+    [
+     9.170873,
+     47.658272
+    ],
+    [
+     9.170876,
+     47.658303
+    ],
+    [
+     9.170878,
+     47.658335
+    ]
+   ]
+  },
+  "node/485855568": {
+   "was": "Tolle Knolle",
+   "why": "parasols or tables in the aerial picture of 2025",
+   "at": [
+    9.174717,
+    47.657608,
+    7
+   ]
+  },
+  "node/4890111935": {
+   "was": "Karma",
+   "why": "computed place agrees with the aerial picture of 2025",
+   "line": [
+    [
+     9.175222,
+     47.658548
+    ],
+    [
+     9.175214,
+     47.658517
+    ],
+    [
+     9.175207,
+     47.658486
+    ]
+   ]
+  },
+  "node/493378041": {
+   "was": "Anglerstuben",
+   "why": "parasols or tables in the aerial picture of 2025",
+   "line": [
+    [
+     9.159809,
+     47.671565
+    ],
+    [
+     9.159958,
+     47.671565
+    ]
+   ],
+   "clear": 4
+  },
+  "node/5305182432": {
+   "was": "Kula Bar",
+   "why": "parasols or tables in the aerial picture of 2025",
+   "line": [
+    [
+     9.163361,
+     47.678937
+    ],
+    [
+     9.163322,
+     47.678865
+    ]
+   ]
+  },
+  "node/5709725354": {
+   "was": "Uni-Biergarten",
+   "why": "parasols or tables in the aerial picture of 2025",
+   "at": [
+    9.187052,
+    47.690284,
+    7
+   ]
+  },
+  "node/571498235": {
+   "was": "Stable",
+   "why": "parasols or tables in the aerial picture of 2025",
+   "line": [
+    [
+     9.175423,
+     47.657802
+    ],
+    [
+     9.175417,
+     47.65767
+    ]
+   ]
+  },
+  "node/571515475": {
+   "was": "Café Restaurant TURM",
+   "why": "parasols or tables in the aerial picture of 2025",
+   "at": [
+    9.170675,
+    47.65884,
+    4
+   ]
+  },
+  "node/5893677980": {
+   "was": "Fischhaus am Fährhafen",
+   "why": "parasols or tables in the aerial picture of 2025",
+   "line": [
+    [
+     9.211378,
+     47.681312
+    ],
+    [
+     9.211392,
+     47.681262
+    ]
+   ]
+  },
+  "node/5982481085": {
+   "was": "Heinrich",
+   "why": "computed place agrees with the aerial picture of 2025",
+   "line": [
+    [
+     9.175042,
+     47.662485
+    ],
+    [
+     9.175068,
+     47.662511
+    ],
+    [
+     9.175093,
+     47.662537
+    ]
+   ]
+  },
+  "node/599295914": {
+   "was": "Casablanca",
+   "why": "parasols or tables in the aerial picture of 2025",
+   "line": [
+    [
+     9.175184,
+     47.660246
+    ],
+    [
+     9.175361,
+     47.660249
+    ]
+   ]
+  },
+  "node/6002788787": {
+   "was": "Hippo",
+   "why": "parasols or tables in the aerial picture of 2025",
+   "line": [
+    [
+     9.172134,
+     47.659125
+    ],
+    [
+     9.172283,
+     47.659104
+    ]
+   ]
+  },
+  "node/6125079223": {
+   "was": "Liesel",
+   "why": "parasols or tables in the aerial picture of 2025",
+   "line": [
+    [
+     9.175151,
+     47.660332
+    ],
+    [
+     9.175291,
+     47.660332
+    ]
+   ]
+  },
+  "node/6199655785": {
+   "was": "Historische Fähre Konstanz",
+   "why": "parasols or tables in the aerial picture of 2025",
+   "line": [
+    [
+     9.180538,
+     47.66068
+    ],
+    [
+     9.180902,
+     47.660679
+    ]
+   ]
+  },
+  "node/6312383678": {
+   "was": "Incontro Laugele",
+   "why": "parasols or tables in the aerial picture of 2025",
+   "line": [
+    [
+     9.176604,
+     47.66103
+    ],
+    [
+     9.176618,
+     47.660894
+    ]
+   ]
+  },
+  "node/6410927485": {
+   "was": "Brasserie Ignaz",
+   "why": "parasols or tables in the aerial picture of 2025",
+   "line": [
+    [
+     9.176786,
+     47.659054
+    ],
+    [
+     9.176763,
+     47.658916
+    ]
+   ]
+  },
+  "node/6630631648": {
+   "was": "Rothaus Biergarten",
+   "why": "parasols or tables in the aerial picture of 2025",
+   "line": [
+    [
+     9.179004,
+     47.665041
+    ],
+    [
+     9.179007,
+     47.66493
+    ]
+   ]
+  },
+  "node/7793840647": {
+   "was": "Gladina",
+   "why": "awnings in the aerial picture of 2025",
+   "line": [
+    [
+     9.171037,
+     47.659019
+    ],
+    [
+     9.171014,
+     47.658947
+    ]
+   ]
+  },
+  "node/899511463": {
+   "was": "Seekuh",
+   "seen": true,
+   "why": "computed place agrees with the aerial picture of 2025"
+  },
+  "node/9783460090": {
+   "was": "Gelateria duomo",
+   "why": "parasols or tables in the aerial picture of 2025",
+   "at": [
+    9.175347,
+    47.663701,
+    6
+   ]
+  },
+  "node/9855932028": {
+   "was": "Hans im Glück",
+   "why": "parasols or tables in the aerial picture of 2025",
+   "line": [
+    [
+     9.176517,
+     47.660082
+    ],
+    [
+     9.176516,
+     47.659856
+    ]
+   ]
+  },
+  "node/9883231800": {
+   "was": "Die Bleiche",
+   "why": "parasols or tables in the aerial picture of 2025",
+   "at": [
+    9.155578,
+    47.669687,
+    9
+   ]
+  },
+  "way/1082560567": {
+   "was": "See Oase",
+   "seen": true,
+   "why": "computed place agrees with the aerial picture of 2025"
+  },
+  "way/112888023": {
+   "was": "La Terra",
+   "why": "parasols or tables in the aerial picture of 2025",
+   "line": [
+    [
+     9.156341,
+     47.684318
+    ],
+    [
+     9.156443,
+     47.68428
+    ]
+   ]
+  },
+  "way/116775975": {
+   "was": "Singapore Restaurant Meera",
+   "why": "parasols or tables in the aerial picture of 2025",
+   "line": [
+    [
+     9.185452,
+     47.678082
+    ],
+    [
+     9.18547,
+     47.678
+    ]
+   ]
+  },
+  "way/117002931": {
+   "was": "Pano (Café / Restaurant)",
+   "why": "parasols or tables in the aerial picture of 2025",
+   "line": [
+    [
+     9.17678,
+     47.660505
+    ],
+    [
+     9.177069,
+     47.660545
+    ]
+   ]
+  },
+  "way/1180588929": {
+   "was": "Vauna & Vlora",
+   "why": "parasols or tables in the aerial picture of 2025",
+   "at": [
+    9.164643,
+    47.671066,
+    5
+   ]
+  },
+  "way/118886904": {
+   "was": "Rheinterrasse",
+   "why": "the round terrace faces the Rhine, not the street; points just outside its ring",
+   "line": [
+    [
+     9.176335,
+     47.668103
+    ],
+    [
+     9.176347,
+     47.668021
+    ],
+    [
+     9.176459,
+     47.667983
+    ],
+    [
+     9.176571,
+     47.668015
+    ]
+   ]
+  },
+  "way/120838352": {
+   "was": "Schwarze Katz",
+   "why": "computed place agrees with the aerial picture of 2025",
+   "line": [
+    [
+     9.173879,
+     47.663537
+    ],
+    [
+     9.173833,
+     47.663539
+    ],
+    [
+     9.173791,
+     47.663538
+    ]
+   ]
+  },
+  "way/121907798": {
+   "was": "Restaurant Wallgut",
+   "why": "computed place agrees with the aerial picture of 2025",
+   "line": [
+    [
+     9.171711,
+     47.664065
+    ],
+    [
+     9.171697,
+     47.664068
+    ],
+    [
+     9.171682,
+     47.664038
+    ]
+   ]
+  },
+  "way/121962964": {
+   "was": "La Piazza",
+   "why": "parasols or tables in the aerial picture of 2025",
+   "at": [
+    9.177399,
+    47.660578,
+    5
+   ]
+  },
+  "way/124736397": {
+   "was": "Marinekameradschaft Konstanz e.V.",
+   "why": "parasols or tables in the aerial picture of 2025",
+   "line": [
+    [
+     9.164975,
+     47.669064
+    ],
+    [
+     9.165096,
+     47.66906
+    ]
+   ]
+  },
+  "way/139632949": {
+   "was": "Café Restaurant Hörnle",
+   "why": "parasols or tables in the aerial picture of 2025",
+   "line": [
+    [
+     9.214799,
+     47.666542
+    ],
+    [
+     9.215075,
+     47.666541
+    ]
+   ]
+  },
+  "way/141869607": {
+   "drop": true,
+   "was": "Schulhof",
+   "why": "school yard"
+  },
+  "way/145181441": {
+   "was": "La Grotta",
+   "why": "computed place agrees with the aerial picture of 2025",
+   "line": [
+    [
+     9.173389,
+     47.663878
+    ],
+    [
+     9.173403,
+     47.663908
+    ],
+    [
+     9.173418,
+     47.663938
+    ]
+   ]
+  },
+  "way/421304701": {
+   "drop": true,
+   "was": "Eis",
+   "why": "kiosk inside the beer garden Moby Dick, which is in the list"
+  },
+  "way/42801764": {
+   "was": "Eiscafé Imperia",
+   "why": "parasols or tables in the aerial picture of 2025",
+   "line": [
+    [
+     9.178242,
+     47.659599
+    ],
+    [
+     9.178214,
+     47.659372
+    ]
+   ],
+   "clear": 4
+  },
+  "way/58288476": {
+   "drop": true,
+   "was": "Schänzle-Sportplatz",
+   "why": "sports ground, no park"
+  },
+  "way/710220685": {
+   "was": "La Terraza",
+   "why": "parasols or tables in the aerial picture of 2025",
+   "at": [
+    9.196714,
+    47.666476,
+    7
+   ]
+  },
+  "way/710280530": {
+   "was": "L'Osteria",
+   "why": "parasols in the aerial picture of 2025; the laser of 2020 has a low porch there",
+   "line": [
+    [
+     9.167893,
+     47.671233
+    ],
+    [
+     9.167863,
+     47.671063
+    ]
+   ],
+   "clear": 3,
+   "gone": true
+  },
+  "way/711036633": {
+   "was": "Ziegelhof",
+   "why": "computed place agrees with the aerial picture of 2025",
+   "line": [
+    [
+     9.169994,
+     47.672658
+    ],
+    [
+     9.170014,
+     47.672687
+    ],
+    [
+     9.170034,
+     47.672715
+    ]
+   ]
+  },
+  "way/76586245": {
+   "was": "Pumpenhäusle Konstanz",
+   "seen": true,
+   "why": "computed place agrees with the aerial picture of 2025"
+  }
+ }
+}

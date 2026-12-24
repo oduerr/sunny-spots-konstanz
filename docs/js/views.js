@@ -6,7 +6,7 @@ import { stretches } from './logic.js';
 import { hoursLines, spansText } from './hours-text.js';
 import { dayDate } from './time.js';
 import { sky } from './weather.js';
-import { UNKNOWN, CLOSED, ALWAYS, HOLIDAY } from './hours.js';
+import { UNKNOWN, OPEN, CLOSED, ALWAYS, HOLIDAY } from './hours.js';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -43,14 +43,15 @@ const never = () => false;
 export function rowHtml(v, i, D, k, H, dist, kh = k, grey = never) {
   const code = D.code(i, k), gap = code !== SUN && D.good[i * STEPS + k], closed = H.at(i, kh) === CLOSED;
   const next = code === SUN || gap ? D.sunnyUntil(i, k) : D.sunnyFrom(i, k);
+  const about = (m) => (v.pos === 'guess' ? t('circa', { t: clock(m) }) : clock(m)), shuts = H.at(i, kh) === OPEN ? H.until(i, kh) : 1440;
   let a, b = '';
-  if (code === SUN) { a = t('until', { t: clock(next * STEP) }); b = grey(D, k) ? t('greyRow') : t('sunRest', { d: duration((next - k) * STEP) }); }
-  else if (gap) { a = t('until', { t: clock(next * STEP) }); b = t('gapRow'); }
-  else if (next >= 0) { a = t('from', { t: clock(next * STEP) }); b = grey(D, next) ? t('greyRow') : t('sunFor', { d: duration((D.sunnyUntil(i, next) - next) * STEP) }); }
+  if (code === SUN) { a = t('until', { t: about(next * STEP) }); b = grey(D, k) ? t('greyRow') : shuts < next * STEP && kh === k ? t('shuts', { t: clock(shuts) }) : t('sunRest', { d: duration((next - k) * STEP) }); }
+  else if (gap) { a = t('until', { t: about(next * STEP) }); b = t('gapRow'); }
+  else if (next >= 0) { a = t('from', { t: about(next * STEP) }); b = grey(D, next) ? t('greyRow') : t('sunFor', { d: duration((D.sunnyUntil(i, next) - next) * STEP) }); }
   else if (code === PARTIAL) b = t('partRow');
   else if (code === TREE) b = t(D.leaves ? 'treeRow' : 'lightRow');
-  else b = t('noSun');
-  const mt = [v.kind !== 'other' && kindName(v), underTrees(v) && t('leafy'), dist == null ? '' : distance(dist), hoursText(H, v, i, kh)].filter(Boolean).map(esc).join(' · ');
+  else b = t(code === SHADE ? 'states.shade' : 'noSun');
+  const mt = [v.kind !== 'other' && kindName(v), underTrees(v) && code !== TREE && t('leafy'), dist == null ? '' : distance(dist), hoursText(H, v, i, kh)].filter(Boolean).map(esc).join(' · ');
   const icon = code === SUN && grey(D, k) ? GREY_SUN : code;
   return `<li><button class="row${closed ? ' closed' : next < 0 && code !== SUN ? ' dim' : ''}" type="button" data-i="${i}">${stateSvg(icon).replace('aria-hidden="true"', `role="img" aria-label="${esc(icon === GREY_SUN ? t('greyState') : stateName(code, D.leaves))}"`)}`
     + `<span><span class="nm">${esc(v.name)}${v.unsure ? ` <span class="q" role="img" aria-label="${t('unsureShort')}" title="${t('unsureShort')}">?</span>` : ''}</span><span class="mt">${mt}${v.addr ? `<span class="ad"> · ${esc(v.addr)}</span>` : ''}</span></span>`
@@ -63,14 +64,15 @@ export function verdict(D, i, k, isToday = false, grey = never) {
   if (next === k) return t('gap', { t: clock(D.sunnyUntil(i, k) * STEP) }); // a closed gap of up to 10 minutes
   if (next > k) return grey(D, next) ? t('clearFrom', { t: clock(next * STEP) }) : code === TREE ? t('sunFromTree', { s: stateName(code, D.leaves), t: clock(next * STEP) }) : t(code === PARTIAL ? 'sunFromPart' : 'sunFrom', { t: clock(next * STEP) });
   if (code === PARTIAL || code === TREE) return stateName(code, D.leaves);
-  return D.sunnyFrom(i, 0) < 0 ? t('noneDay') : t(isToday ? 'noMore' : 'noMoreDay');
+  if (D.sunnyFrom(i, 0) < 0) return t(stretches(D, i, PARTIAL).length ? 'partDay' : stretches(D, i, TREE).length ? 'treeDay' : 'noneDay');
+  return t(isToday ? 'noMore' : 'noMoreDay');
 }
 
 export function detailHead(v, i, D, k, isToday, grey) {
   return `<div class="dhead"><button class="icb" id="back" type="button" aria-label="${t('back')}">${ICONS.back}</button>`
     + `<h2 class="big" id="dname" tabindex="-1">${esc(v.name)}</h2>`
     + `<button class="icb" id="share" type="button" aria-label="${t('share')}">${ICONS.share}</button></div>`
-    + `<div class="vrow"><p class="verdict" id="verdict">${verdictHtml(D, i, k, isToday, grey)}</p><button id="open3d" type="button" aria-label="${t('open3d')}" title="${t('open3d')}">${ICONS.cube}<span>3D</span></button></div>`;
+    + `<div class="vrow"><p class="verdict" id="verdict">${verdictHtml(D, i, k, isToday, grey)}</p><button id="open3d" type="button" aria-label="${t('open3d')}" title="${t('open3d')}">${ICONS.cube}<span>3D</span></button></div>${v.pos === 'guess' ? `<p class="sub" id="approx">${t('approx')}</p>` : ''}`;
 }
 export const verdictHtml = (D, i, k, isToday, grey = never, text = '') => `${stateSvg(D.code(i, k) === SUN && grey(D, k) ? GREY_SUN : D.code(i, k))}<span>${esc(text || verdict(D, i, k, isToday, grey))}</span>`;
 /** In the 3D view a day without any direct sun gets the reason that one can see there. */
@@ -105,7 +107,7 @@ const spanText = (p) => p.map((x) => `${clock(x.from)}–${clock(x.to)}`).join('
 /** Without full sun: light through trees or on a part of the terrace is worth a word. */
 export function noSunText(D, i) {
   const tree = stretches(D, i, TREE), part = stretches(D, i, PARTIAL);
-  return tree.length ? t('treeOnly', { p: spanText(tree) }) : part.length ? t('partOnly', { p: spanText(part) }) : t('noPeriods');
+  return [part.length && t('partOnly', { p: spanText(part) }), tree.length && t(part.length ? 'treeToo' : 'treeOnly', { p: spanText(tree) })].filter(Boolean).join('. ') || t('noPeriods');
 }
 const periodsText = (D, i) => spanText(D.periods(i)) || noSunText(D, i);
 

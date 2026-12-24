@@ -17,14 +17,16 @@ The shadows on the map are computed in the browser from the same heights (`docs/
 Comparison with the shadows in the aerial picture of 18 June 2025 (`tools/validate/photo_shadow.py`; the ray march there shares no code with the pipeline):
 
 - Six areas of 400 m × 400 m: 95 to 98 % of the clear paved cells agree. Light and dark ground counted equally: 77 to 93 %. With a wrong sun direction: about 50 %.
-- 640 clear points at the places: 94 % agree. 4 % are light in the picture but shaded in the app, 2 % the other way round. Parasols count as light in this test.
+- 657 clear points at the places: 95 % agree. 3 % are light in the picture but shaded in the app, 1 % the other way round. Parasols count as light in this test.
 - The time was not known. All six areas give 13:50 to 13:57. The best sun is about 5° too low, so real shadows are a little longer than ours. Away from trees and with roofs 0.5 m wider the difference is 1.2°. Roof overhangs are missing in our heights, and trees have grown since 2020.
 
 This is one moment at midday in June. Low winter sun was not compared with a picture.
 
 ## Limits
-- There is no open register of terraces. Of 188 places, the position of the tables was checked by hand in the aerial picture for 63 and is mapped in OpenStreetMap for 13. For 88 it is a guess: in front of the house. The app says which. The rest are squares, parks and beaches.
-- 107 places in OpenStreetMap say nothing about seats outside. They are left out.
+- There is no open register of terraces. Of 190 places, the position of the tables was checked by hand in the aerial picture for 72 and is mapped in OpenStreetMap for 13. For 81 it is a guess: in front of the house. The app says which. The rest are squares, parks, beaches and one garden known only as a point.
+- How good is a guess? An independent look at 30 random guesses found 5 on the wrong side of the house (corrected since) and 6 more that are doubtful. In narrow lanes the picture shows nothing.
+- Seats on a roof or a raised terrace (for example Clubhaus Lände) are computed at ground level.
+- 107 places in OpenStreetMap say nothing about seats outside. They are left out. So are 15 bakeries with seats outside.
 - The laser scan is from 30 January 2020. Trees have grown or were cut since. The buildings are from 2026.
 - Trees count as solid from the ground to the crown: low sun that shines in below a crown is not known.
 - Parasols, awnings and ships are not known.
@@ -40,7 +42,7 @@ This is one moment at midday in June. Low winter sun was not compared with a pic
 ```
 uv sync
 for m in fetch_heights fetch_osm heights venues places horizon tiles; do .venv/bin/python -m pipeline.$m; done
-.venv/bin/python -m pytest tests && node --test tests/js
+.venv/bin/python -m pytest tests/test_*.py && node --test tests/js
 .venv/bin/python tools/check_tasks.py /tmp/out            # browser checks; --browser webkit|firefox
 python3 -m http.server -d docs 8000
 ```

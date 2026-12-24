@@ -470,7 +470,7 @@ def polish(b):
             tree = p.evaluate(find + "((i,D)=>D.sunnyFrom(i,0)<0&&D.code(i,200)===2)")
             p = page(b, w, h, lang, f"#v={tree}&d=2027-06-21&t=16:40", prep=sunny); shot("p2")
             x = p.inner_text("#verdict") + " / " + p.inner_text(".det dd >> nth=0")
-            ok(f"P2 {n} trees", ("Baumschatten" if de else "ombre des arbres") in x and ("Nur durch Bäume" if de else "à travers les arbres") in x, x)
+            ok(f"P2 {n} trees", ("Baumschatten" if de else "ombre des arbres") in x and ("urch Bäume" if de else " travers les arbres") in x, x)
             p = page(b, w, h, lang, "#d=2026-12-26&t=11:00", prep=dull); p.wait_for_timeout(300); shot("p3")
             ok(f"P3 {n} weather first", ("Wohl keine Sonne" if de else "Pas de soleil prévu") in p.evaluate(head) and p.locator("#head .cta polygon[fill='#ffc91f']").count() == 0, p.inner_text("#head").replace("\n", " | "))
             p.click("#list .row >> nth=0"); p.wait_for_timeout(900); shot("p3d")

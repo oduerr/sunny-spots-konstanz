@@ -255,7 +255,7 @@ def main():
             c = min(pts, key=lambda q: np.hypot(*(np.array(q) - c)))
         lon, lat = TO_WGS(*c)
         v = {"id": o["id"][0] + o["id"].split("/")[1], "name": r.get("name") or name or t["name"], "kind": r.get("kind", kind), "lat": round(lat, 6), "lon": round(lon, 6),
-             "addr": address(t), "arr": next((n for n, g in parts if g.contains(Point(*c))), None), "hours": r.get("hours") or t.get("opening_hours"),
+             "addr": address(t), "arr": min(parts, key=lambda q: q[1].distance(Point(*c)))[0], "hours": (r["hours"] if "hours" in r else t.get("opening_hours")) or None,
              "osm": o["id"], "web": web(t), "pos": pos, "crown": int(sum(gr.crown(*q) for q in pts)), **more}
         out.append(({k: x for k, x in v.items() if x is not None}, [tuple(map(float, q)) for q in pts]))
 
@@ -272,9 +272,10 @@ def main():
         if r.get("drop"):
             count["left out by hand"] += 1
             continue
-        if any(c.distance(p) < 90 and same_name(name, n) for n, p in taken):
+        # two house numbers with own seats are two places, although "Umami" is a part of "wabisabi by umami"
+        i = next((i for i, (n, p, a) in enumerate(taken) if c.distance(p) < 90 and same_name(name, n) and not (a and address(t) and a != address(t))), None)
+        if i is not None:
             count["same place twice"] += 1
-            i = next(i for i, (n, p) in enumerate(taken) if c.distance(p) < 90 and same_name(name, n))
             v = out[i][0]                               # the restaurant often knows more than the garden
             for k, x in (("hours", t.get("opening_hours")), ("web", web(t)), ("addr", address(t))):
                 if x and k not in v:
@@ -289,7 +290,7 @@ def main():
         pts = pos = None
         more = {}
         if hand(r):
-            pts, pos = by_hand(gr, r), "checked"
+            pts, pos = by_hand(gr, r), r.get("pos", "checked")
         if not pts and mapped:
             used.add(mapped[0]["id"])
             pts, pos = in_area(gr, mapped[0]["g"], False), "mapped"
@@ -309,7 +310,7 @@ def main():
             print("no open ground:", name, o["id"])
             continue
         add(o, kind, pts, pos, name, **more)
-        taken.append((name, c))
+        taken.append((name, c, address(t)))
         count[pos] += 1
 
     # 2. squares, parks, beaches

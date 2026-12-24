@@ -108,7 +108,7 @@ body.full .maplibregl-ctrl-bottom-left, body.full .maplibregl-ctrl-bottom-left *
 .row.closed { opacity: .72; }
 .row.closed .st { opacity: .45; }
 .row.closed .strip { filter: grayscale(.75); }
-.row.closed .nm, .row.closed .rt b, .row.dim .nm, .row.dim .rt b { color: var(--soft); font-weight: 600; }
+.row.closed .nm, .row.closed .rt b, ul:not(.cool) > li > .row.dim .nm, .row.dim .rt b { color: var(--soft); font-weight: 600; }
 .q { display: inline-grid; place-items: center; width: 17px; height: 17px; border: 1.5px solid #7f979f; border-radius: 50%; font-size: 12px; font-weight: 700; color: var(--soft); vertical-align: 2px; }
 .warn { margin-top: 10px; padding: 9px 12px; background: #fff4cc; border-radius: 6px; font-size: 15px; }
 .strip { grid-column: 2 / 4; position: relative; height: 5px; margin-top: 6px; border-radius: 1px; background: #c3d6dc; }

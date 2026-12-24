@@ -1,5 +1,5 @@
 // Start of the app: state, map, and the loop that brings a time change to the screen.
-import { loadModel, STEP, STEPS, SUN, SET, PLACE, MIN_ELEVATION } from './model.js';
+import { loadModel, STEP, STEPS, SHADE, PARTIAL, TREE, SUN, SET, PLACE, MIN_ELEVATION } from './model.js';
 import { toLocal, fromLocal, addDays, isDay, hhmm, parseHhmm, dayDate, daysBetween } from './time.js';
 import { Weather, sky, fogSeason } from './weather.js';
 import { Hours, hoursReady, UNKNOWN, CLOSED, OPEN, ALWAYS, HOLIDAY, isHoliday } from './hours.js';
@@ -122,6 +122,8 @@ const dist = (v) => (S.ref ? Math.hypot((v.lat - S.ref.lat) * mLat, (v.lon - S.r
 
 // ---------- list ----------
 /** D, k: day and step for the sun; kh: step for the opening hours (they differ after sunset). */
+/** Who asks for places under trees in summer looks for shade. */
+const shadeWanted = (D) => S.trees && D.leaves;
 function ranked(k, D, kh, late) {
   const out = [];
   for (let i = 0; i < M.n; i++) {
@@ -129,6 +131,7 @@ function ranked(k, D, kh, late) {
     const code = D.code(i, k), v = M.venues[i];
     let s = 0;
     if (late) s = D.longestFrom(i, k) * STEP;
+    else if (shadeWanted(D)) s = code === TREE ? 1000 : code === SHADE ? 900 : code === PARTIAL ? 500 : 0;
     else if (D.good[i * STEPS + k]) s = (code === SUN ? 1000 : 800) + Math.min(180, (D.sunnyUntil(i, k) - k) * STEP);
     else {
       const n = D.sunnyFrom(i, k);
@@ -166,10 +169,11 @@ function goal(k) {
 }
 function headHtml(k) {
   const night = D.el[k] < MIN_ELEVATION, cloudy = grey(D, k);
-  let n = 0, all = 0, shut = 0;
+  let n = 0, all = 0, shut = 0, part = 0, cool = 0;
   for (let i = 0; i < M.n; i++) {
     if (!inView[i] || !matches(i, k) || !longEnough(i, k)) continue;
     all++;
+    if (H.at(i, k) !== CLOSED) { const c = D.code(i, k); if (c === PARTIAL) part++; else if (c === TREE || c === SHADE) cool++; }
     if (D.code(i, k) !== SUN) continue;
     if (H.at(i, k) === CLOSED) shut++;
     else n++;
@@ -189,9 +193,10 @@ function headHtml(k) {
     if (cloudy && w) { // the weather first: the sun would reach these places, but it will hardly shine
       big = t('butGrey', { sky: `${t(`sky.${sky(w)}`)}, ${V.temp(w.temp)}` });
       sub = tn('ifClear', n);
-    } else sub = shut ? tn(n ? 'closedN' : 'closedOnly', shut)
+    } else sub = !n && part ? tn('partN', part) : shut ? tn(n ? 'closedN' : 'closedOnly', shut)
       : (n * 20 < all && D.maxElevation < 25 ? t('lowSun') : tn('allN', all));
   }
+  if (!night && shadeWanted(D)) return html(tn('nShade', cool), tn('allN', all));
   // What helps now? The nearest place in the sun, a better time within two hours, else the next day.
   const isToday = S.day === today(), nowStep = isToday ? Math.ceil(toLocal(Date.now()).min / STEP) : 0;
   const button = (kind, data, icon, text) => `<button class="cta${kind}" type="button" ${data}>${stateSvg(icon)}<span>${text}</span></button>`;
@@ -260,6 +265,7 @@ function renderList(k, full) {
   if (part && !listPart) { listFit = rowsToEdge(); listEl.style.minHeight = `${listEl.offsetHeight}px`; } // the list keeps its height: nothing jumps
   else if (!part) listEl.style.minHeight = '';
   listPart = part;
+  listEl.classList.toggle('cool', shadeWanted(LD));
   fillRows(listEl, r.slice(0, part ? Math.min(S.shown, listFit) : S.shown).map(([, i]) => V.rowHtml(M.venues[i], i, LD, lk, H, dist(M.venues[i]), k, grey)));
   if (focus) listEl.querySelector(`[data-i="${focus}"]`)?.focus({ preventScroll: true });
   const txt = [];
@@ -462,7 +468,7 @@ function initMap() {
       container: 'map', style: basemapStyle(), center: [9.1768, 47.6585], zoom: 14.9, minZoom: 10.8, maxZoom: 19.5,
       maxBounds: [[w - 0.14, s - 0.12], [e + 0.14, n + 0.12]], attributionControl: false, dragRotate: false, pitchWithRotate: false, maxPitch: 0,
       fadeDuration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 200, pixelRatio: mapRatio(),
-      locale: { 'Map.Title': t('title') },
+      locale: { 'Map.Title': t('title'), 'AttributionControl.ToggleAttribution': t('sources') },
     });
   } catch (err) {
     console.warn(err); map = null;
@@ -579,11 +585,13 @@ function updateView(quiet) {
   const p = sheet.padding(), c = map.getContainer();
   const a = map.unproject([p.left, p.top]), b = map.unproject([c.clientWidth - p.right, c.clientHeight - p.bottom]);
   const g = map.getBounds(), w = g.getWest(), e = g.getEast(), s = g.getSouth(), n = g.getNorth(), dx = (e - w) * 0.15, dy = (n - s) * 0.15; // a marker is wider than its point
+  const frozen = !$('days').hidden && S.mid; // the panel with the days covers the map only for a moment: the count stays
   for (let i = 0; i < M.n; i++) {
     const v = M.venues[i];
     near[i] = v.lon >= w - dx && v.lon <= e + dx && v.lat <= n + dy && v.lat >= s - dy ? 1 : 0;
-    inView[i] = v.lon >= a.lng && v.lon <= b.lng && v.lat <= a.lat && v.lat >= b.lat ? 1 : 0;
+    if (!frozen) inView[i] = v.lon >= a.lng && v.lon <= b.lng && v.lat <= a.lat && v.lat >= b.lat ? 1 : 0;
   }
+  if (frozen) return;
   const mid = map.unproject([(p.left + c.clientWidth - p.right) / 2, (p.top + c.clientHeight - p.bottom) / 2]);
   S.mid = { lon: mid.lng, lat: mid.lat };
   S.shown = 30;
@@ -813,7 +821,8 @@ function search(q) {
       return r + (s.startsWith(w[0]) ? 1 : 0) + (s === w.join(' ') ? 3 : 0);
     };
     const b = M.box;
-    const pl = PLACES.filter(([, , lon, lat]) => lon > b.w - 0.004 && lon < b.e + 0.004 && lat > b.s - 0.003 && lat < b.n + 0.003)
+    search.names ||= new Set(M.venues.map((v) => plain(v.name)));
+    const pl = PLACES.filter(([name, , lon, lat]) => !search.names.has(plain(name)) && lon > b.w - 0.004 && lon < b.e + 0.004 && lat > b.s - 0.003 && lat < b.n + 0.003)
       .map((p) => [score(plain(p[0])), p]).filter((x) => x[0]).sort((x, y) => y[0] - x[0]).slice(0, 4)
       .map(([, p]) => ({ name: p[0], sub: t(`places.${p[1]}`), kind: p[1], lon: p[2], lat: p[3] }));
     search.index ||= M.venues.map((v) => [plain(v.name), plain(v.addr || '')]);

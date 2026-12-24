@@ -68,8 +68,8 @@ export function pickSunny(day, k, list) {
     const s = sunOf(day, k, q);
     if (!s) continue;
     const wait = s.from - s.at;
-    if (wait > (q.view ? 45 / STEP : 0)) continue;
-    const score = Math.min(s.rest, LONG) - 1.5 * (s.from - k) - q.d / 1e5 + (s.rest >= 20 / STEP ? 1000 : 0);
+    if (wait > (q.view ? 45 / STEP : 0) || s.rest < 20 / STEP) continue; // not worth the way
+    const score = Math.min(s.rest, LONG) - 1.5 * (s.from - k) - q.d / 1e5;
     if (score > top) { top = score; best = s; }
   }
   return best;

@@ -1,5 +1,5 @@
 {
- "_comment": "Corrections by hand, each with a reason. Keys are OSM ids. drop: leave out. at: [lon, lat, radius m] of the tables, seen in the aerial picture. name, kind, hours: replace. line: [[lon, lat], ...] a row of tables. seen: the computed place is right. clear: radius in m; a fixed canopy over the tables that the laser took for a tree is removed.",
+ "_comment": "Corrections by hand, each with a reason. Keys are OSM ids. drop: leave out. at: [lon, lat, radius m] of the tables, seen in the aerial picture. name, kind, hours: replace. line: [[lon, lat], ...] a row of tables. seen: the computed place is right. clear: radius in m; a fixed canopy over the tables that the laser took for a tree is removed. hours \"\": unknown. gone: with clear, also a low solid thing (< 4.5 m) of 2020 is removed. pos: how the position is known, if not checked.",
  "places": {
   "node/10716177542": {
    "was": "Zum guten Hirten",
@@ -744,7 +744,7 @@
   },
   "way/139632949": {
    "was": "Café Restaurant Hörnle",
-   "why": "parasols or tables in the aerial picture of 2025",
+   "why": "the hours in OSM (last checked 2022) say closed all summer: shown as unknown",
    "line": [
     [
      9.214799,
@@ -754,7 +754,8 @@
      9.215075,
      47.666541
     ]
-   ]
+   ],
+   "hours": ""
   },
   "way/141869607": {
    "drop": true,
@@ -831,26 +832,152 @@
   },
   "way/711036633": {
    "was": "Ziegelhof",
-   "why": "computed place agrees with the aerial picture of 2025",
+   "why": "awning over the tables, taken for trees",
    "line": [
     [
-     9.169994,
-     47.672658
+     9.169996,
+     47.672661
     ],
     [
-     9.170014,
-     47.672687
-    ],
-    [
-     9.170034,
-     47.672715
+     9.170032,
+     47.672712
     ]
-   ]
+   ],
+   "clear": 3,
+   "pos": "checked"
   },
   "way/76586245": {
    "was": "Pumpenhäusle Konstanz",
    "seen": true,
    "why": "computed place agrees with the aerial picture of 2025"
+  },
+  "node/6404622032": {
+   "was": "Sila",
+   "why": "tables or parasols in the aerial picture of 2025, on another side than the guess; raised terrace",
+   "line": [
+    [
+     9.16158,
+     47.68393
+    ],
+    [
+     9.16148,
+     47.68376
+    ]
+   ],
+   "clear": 3,
+   "gone": true
+  },
+  "node/413890873": {
+   "was": "Brauhaus Joh. Albrecht",
+   "why": "tables or parasols in the aerial picture of 2025, on another side than the guess",
+   "at": [
+    9.17518,
+    47.664866,
+    4
+   ]
+  },
+  "node/459667669": {
+   "was": "Kulturkiosk Schranke",
+   "why": "tables or parasols in the aerial picture of 2025, on another side than the guess",
+   "at": [
+    9.179282,
+    47.671678,
+    4
+   ]
+  },
+  "node/9778064697": {
+   "was": "Kiosk Campingplatz Bruderhofer",
+   "why": "tables or parasols in the aerial picture of 2025, on another side than the guess; trees of 2020 are gone",
+   "at": [
+    9.20987,
+    47.67387,
+    4
+   ],
+   "clear": 4
+  },
+  "node/10117611117": {
+   "was": "Burro Burro",
+   "why": "tables or parasols in the aerial picture of 2025, on another side than the guess",
+   "at": [
+    9.152032,
+    47.673781,
+    3
+   ]
+  },
+  "node/4127557120": {
+   "was": "Burger King",
+   "why": "tables or parasols in the aerial picture of 2025, on another side than the guess",
+   "at": [
+    9.156713,
+    47.673846,
+    5
+   ]
+  },
+  "node/7053217755": {
+   "was": "McDonald's",
+   "why": "tables or parasols in the aerial picture of 2025, on another side than the guess",
+   "at": [
+    9.152686,
+    47.675596,
+    4
+   ]
+  },
+  "node/4640534573": {
+   "was": "Eiscafé Grezzo",
+   "why": "tables or parasols in the aerial picture of 2025, on another side than the guess",
+   "at": [
+    9.170695,
+    47.657944,
+    3
+   ]
+  },
+  "node/7837885785": {
+   "was": "IUMU noodlebar",
+   "why": "parasol in the picture of 2025, the tree of 2020 is gone",
+   "line": [
+    [
+     9.171578,
+     47.660022
+    ],
+    [
+     9.171497,
+     47.660053
+    ]
+   ],
+   "clear": 3,
+   "pos": "checked"
+  },
+  "node/9213669337": {
+   "was": "Haus des Döners",
+   "why": "the laser took a pergola for trees",
+   "line": [
+    [
+     9.169456,
+     47.673022
+    ],
+    [
+     9.169415,
+     47.67297
+    ]
+   ],
+   "clear": 3,
+   "pos": "guess"
+  },
+  "node/5919361585": {
+   "was": "Hoti Balkan Bäckerei",
+   "why": "the laser took a pergola for trees",
+   "line": [
+    [
+     9.16962,
+     47.673268
+    ],
+    [
+     9.169582,
+     47.673211
+    ]
+   ],
+   "clear": 3,
+   "pos": "guess"
   }
  }
 }

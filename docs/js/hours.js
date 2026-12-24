@@ -107,12 +107,12 @@ export class Hours {
     // one day more on the left shows to which day the hours after midnight belong.
     for (const [from, to, unknown] of o.getOpenIntervals(local(addDays(use, -1)), new Date(b.getFullYear(), b.getMonth(), b.getDate(), 14))) {
       if (to <= a) continue;
-      if (from - b === 0 && r[STEPS - 1] === OPEN) T.over[i] ||= end(to); // "00:00-02:00, 07:00-23:59"
+      if (from - b === 0 && !unknown && r[STEPS - 1] === OPEN) T.over[i] ||= end(to); // "00:00-02:00, 07:00-23:59"
       if (from >= b) continue;
       const k = (t) => (t >= b ? STEPS : t <= a ? 0 : Math.round((t.getHours() * 60 + t.getMinutes()) / STEP));
       const night = from < a && to - a < 12 * 3600000;
       r.fill(unknown ? UNKNOWN : (night ? unsureNight : unsure) ? HOLIDAY : OPEN, k(from), k(to));
-      if (to > b) T.over[i] = end(to);
+      if (to > b && !unknown) T.over[i] = end(to); // "12:00-24:00+": nobody knows how long after midnight
     }
   }
 

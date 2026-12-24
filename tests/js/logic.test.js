@@ -214,8 +214,9 @@ test('last polish 1: the walk counts, and some minutes of sun are not enough', (
   const two = fake([[[140, 152]], [[140, 180]]]); // 12:40 against 15:00, now 12:30
   assert.equal(pickSunny(two, 150, [near, far]).i, 1);
   assert.equal(pickSunny(fake([[[162, 200]]]), 150, [near]), null); // the wait is longer than 45 minutes
-  const left = pickSunny(fake([[[140, 154]]]), 150, [near]); // nothing better: what is left after the walk
-  assert.deepEqual([left.i, left.at, left.until, left.rest], [0, 152, 154, 2]);
+  const left = pickSunny(fake([[[140, 157]]]), 150, [near]); // what is left after the walk
+  assert.deepEqual([left.i, left.at, left.until, left.rest], [0, 152, 157, 5]);
+  assert.equal(pickSunny(fake([[[140, 154]]]), 150, [near]), null); // 10 minutes are not worth the way
   assert.equal(pickSunny(fake([[[140, 151]]]), 150, [near]), null); // over before the arrival
   const soon = fake([[[156, 190]], [[140, 157]]]); // 13:00 for long and near, or 25 minutes now but far
   assert.equal(pickSunny(soon, 150, [near, { i: 1, d: 1200, view: true }]).i, 0);
@@ -235,6 +236,18 @@ test('last polish 2: light only through trees', () => {
   assert.equal(verdict(D, 0, 145), t('states.tree'));
   assert.equal(verdict({ ...D, leaves: false }, 0, 145), t('states.light'));
   assert.equal(noSunText(fake([[]]), 0), t('noPeriods'));
+});
+test('Konstanz: a day with sun on a part of the seats is not a day without sun', () => {
+  const D = fake([[[140, 180]]], 1);
+  assert.equal(noSunText(D, 0), 'Nur zum Teil, etwa 11:40–15:00');
+  assert.equal(verdict(D, 0, 200), t('partDay'));
+  assert.equal(verdict(fake([[]]), 0, 200), t('noneDay'));
+});
+test('Konstanz: open end after midnight is not a closing time in the morning', async () => {
+  await loadHours();
+  const h = new Hours([{ id: 'x', name: 'x', kind: 'bar', hours: 'PH,Mo-Su 12:00-24:00+' }]);
+  h.setDay('2027-06-19');
+  assert.equal(hoursText(h, h.v[0], 0, 204), 'geöffnet bis 24:00');
 });
 test('last polish 7: hours of the chosen day for entries that are not simple', async () => {
   await loadHours();

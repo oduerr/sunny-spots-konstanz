@@ -1589,6 +1589,9 @@ void main() {
   vec3 p = v_pos;
   vec2 light = baked(p.xy, 0.9).rg, air = texture(u_ao, cells(p.xy) / ${INNER}.0).rg;
   vec3 color = mix(vec3(0.945, 0.905, 0.825), vec3(0.76, 0.81, 0.60), smoothstep(0.28, 0.65, air.g));
+  // Lake and Rhine: flat in the data at 394.6 to 395.4 m, the land begins at 396 m. No data (0 m) is not water.
+  float level = u_base + p.z, soft = max(fwidth(level), 0.08);
+  color = mix(color, vec3(0.47, 0.74, 0.88), (1.0 - smoothstep(395.55 - soft, 395.55 + soft, level)) * step(390.0, level));
   float ao = mix(0.62, 1.0, smoothstep(0.1, 0.75, air.r)), s = min(light.x, 1.0 - 0.72 * (1.0 - light.y)) * u_strength;
   vec3 shade = color * u_shadeColor * mix(0.86, 1.06, ao) * mix(0.84, 1.0, ao);
   color = mix(shade, color * u_sunColor * mix(0.86, 1.0, ao), s);

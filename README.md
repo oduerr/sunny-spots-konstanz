@@ -22,6 +22,12 @@ Comparison with the shadows in the aerial picture of 18 June 2025 (`tools/valida
 
 This is one moment at midday in June. Low winter sun was not compared with a picture.
 
+**Your own position** (`docs/js/here.js`): after a tap on the location button the list says how long the sun stays where you stand, with the same 3D view. The browser computes the horizon profiles from the height tiles; the position does not leave the device. For a try from elsewhere: `?at=47.6612,9.1762`.
+
+**AR test**, only with `?ar=1` (`docs/js/ar.js`): the run of the sun over the camera picture, for a place or for your position. Outside of the covered area it shows only the run of the sun. The head of the file says how to remove it.
+
+`?perf=1` measures the page on a real device, `?perf=gpu` the 3D scene.
+
 ## Limits
 - There is no open register of terraces. Of 191 places, the position of the tables was checked by hand in the aerial picture for 73 and is mapped in OpenStreetMap for 13. For 81 it is a guess: in front of the house. The app says which. The rest are squares, parks, beaches and one garden known only as a point.
 - How good is a guess? An independent look at 30 random guesses found 5 on the wrong side of the house (corrected since) and 6 more that are doubtful. In narrow lanes the picture shows nothing.

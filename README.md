@@ -23,7 +23,7 @@ Comparison with the shadows in the aerial picture of 18 June 2025 (`tools/valida
 This is one moment at midday in June. Low winter sun was not compared with a picture.
 
 ## Limits
-- There is no open register of terraces. Of 190 places, the position of the tables was checked by hand in the aerial picture for 72 and is mapped in OpenStreetMap for 13. For 81 it is a guess: in front of the house. The app says which. The rest are squares, parks, beaches and one garden known only as a point.
+- There is no open register of terraces. Of 191 places, the position of the tables was checked by hand in the aerial picture for 73 and is mapped in OpenStreetMap for 13. For 81 it is a guess: in front of the house. The app says which. The rest are squares, parks, beaches and one garden known only as a point.
 - How good is a guess? An independent look at 30 random guesses found 5 on the wrong side of the house (corrected since) and 6 more that are doubtful. In narrow lanes the picture shows nothing.
 - Seats on a roof or a raised terrace (for example Clubhaus Lände) are computed at ground level.
 - 107 places in OpenStreetMap say nothing about seats outside. They are left out. So are 15 bakeries with seats outside.

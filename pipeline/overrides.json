@@ -978,6 +978,33 @@
    ],
    "clear": 3,
    "pos": "guess"
+  },
+  "x/taubenschlag": {
+   "name": "Taubenschlag",
+   "kind": "square",
+   "why": "round place with a dovecote (OSM way/783626280, 'Vogelschlag') beside the slipway at the HTWG; people sit on the steps in the aerial picture",
+   "line": [
+    [
+     9.169613,
+     47.668927
+    ],
+    [
+     9.169682,
+     47.668938
+    ],
+    [
+     9.169763,
+     47.668919
+    ],
+    [
+     9.169803,
+     47.668887
+    ],
+    [
+     9.169825,
+     47.668858
+    ]
+   ]
   }
  }
 }

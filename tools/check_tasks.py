@@ -945,6 +945,8 @@ def ar_here(b):
                 p.click("#locate"); p.wait_for_selector("#here", timeout=15000); p.wait_for_timeout(600); p.screenshot(path=OUT / "ar_line.png")
                 ok("AR next to 3D", p.locator("#here #ar-open").count() == 1 and p.locator("#here #open3d").count() == 1 and p.locator("#ar-open").count() == 1)
             p.context.close()
+        p = page(b, geolocation={"longitude": 9.1762, "latitude": 47.6612, "accuracy": 5}, permissions=["geolocation"], prep=sunny); p.click("#ar-open"); p.wait_for_selector("#ar-go:enabled", timeout=15000)
+        ok("AR in a house: says so", "in einem Haus" in p.inner_text("#ar-where") and p.evaluate("!__app.ar.view.sky"), p.inner_text("#ar-where")); p.context.close()
         p = page(b, init="navigator.geolocation.getCurrentPosition=(f,no)=>setTimeout(()=>no({code:1}),50)"); p.click("#ar-open"); p.wait_for_timeout(500)
         ok("AR refused position: message", "nicht freigegeben" in p.inner_text("#ar-where") and p.locator("#ar-go:enabled").count() == 0); p.click("#ar-close"); p.context.close()
     finally:

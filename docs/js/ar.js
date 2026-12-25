@@ -2,7 +2,7 @@
 // To remove it: delete this file and tests/js/ar.test.js, and the line with "ar.js" in app.js.
 // The picture of the camera goes into a <video> element and nowhere else: nothing is stored or sent.
 // In a place it shows the sun of that place, in the list the sun at the position of the user: with roofs and shade where there are heights,
-// elsewhere only the run of the sun (hours stay Konstanz time). ?ar=1&at=47.6612,9.1762 pretends a position.
+// elsewhere only the run of the sun (hours stay Konstanz time). ?ar=1&at=47.6605,9.1772 pretends a position.
 import { STEP, STEPS, MIN_ELEVATION } from './model.js';
 import { curves, AZ_MIN, AZ_STEP } from './chair.js';
 import { pathOf, stateAt } from './view3d.js';
@@ -99,6 +99,7 @@ const TEXT = {
     placeAt: 'Der Sonnenlauf gilt für den Ort in der Adresse ({p}). Dächer und Schatten fehlen hier.',
     openHere: 'AR-Test: mein Standort', finding: 'Dein Standort wird gesucht …', noPlace: 'Der Standort ist nicht freigegeben. Du kannst AR auch bei einem Ort aus der Liste starten.',
     placeSpot: 'Sonnenlauf, Farben und Dächer gelten für deinen Standort, auf etwa {n} m genau.', placeHere: 'Der Sonnenlauf gilt für deinen Standort. Dächer und Schatten fehlen hier, denn dafür gibt es keine Höhendaten.',
+    placeInside: 'Du bist wohl in einem Haus. Hier siehst du nur den Sonnenlauf. Dächer und Schatten gibt es draußen: Geh hinaus und öffne AR noch einmal.',
     privacy: 'Das Kamerabild bleibt auf deinem Gerät. Nichts wird aufgenommen oder gesendet.',
     care: 'Nicht direkt in die Sonne schauen.', ask: 'Dein iPhone fragt gleich nach Bewegung und Kamera.',
     hint: 'Passt es nicht? Zieh das Bild seitlich, bis eine Hausecke passt. Zwei Finger ändern die Größe.',
@@ -117,6 +118,7 @@ const TEXT = {
     placeAt: 'Le chemin du soleil est celui du lieu dans l’adresse ({p}). Ici, pas de toits ni d’ombre.',
     openHere: 'Test AR : ma position', finding: 'Recherche de ta position…', noPlace: 'La position n’est pas autorisée. Tu peux aussi lancer l’AR depuis un lieu de la liste.',
     placeSpot: 'Le chemin du soleil, les couleurs et les toits valent pour ta position, à {n} m près environ.', placeHere: 'Le chemin du soleil vaut pour ta position. Ici, pas de toits ni d’ombre : les hauteurs manquent.',
+    placeInside: 'Tu es sans doute dans un bâtiment. Ici, tu vois seulement le chemin du soleil. Pour les toits et l’ombre, sors et rouvre l’AR.',
     privacy: 'L’image de la caméra reste sur ton appareil. Rien n’est enregistré ni envoyé.',
     care: 'Ne regarde pas directement le soleil.', ask: 'Ton iPhone va demander l’accès au mouvement et à la caméra.',
     hint: 'Décalé ? Fais glisser l’image sur le côté jusqu’à ce qu’un coin de maison corresponde. Deux doigts changent la taille.',
@@ -135,6 +137,7 @@ const TEXT = {
     placeAt: 'The path of the sun is for the place in the address ({p}). There are no roofs and no shade here.',
     openHere: 'AR test: my location', finding: 'Looking for your location…', noPlace: 'Location access is not allowed. You can also start AR from a place in the list.',
     placeSpot: 'The path of the sun, colours and roofs are for your location, to within about {n} m.', placeHere: 'The path of the sun is for your location. There are no roofs and no shade here, because there are no heights.',
+    placeInside: 'You are probably inside a building. Here you see only the path of the sun. For roofs and shade, go outside and open AR again.',
     privacy: 'The camera picture stays on your device. Nothing is recorded or sent.',
     care: 'Do not look directly into the sun.', ask: 'Your iPhone will ask for motion and for the camera.',
     hint: 'Does it not fit? Drag the picture sideways until the corner of a house fits. Two fingers change the size.',
@@ -499,6 +502,7 @@ async function here(app) {
     try {
       const s = await spot(p, app.M, new URL('tiles/', document.baseURI), '');
       if (s) return { M: s.M, i: 0, walls: s.walls, where: t('placeSpot', { n: Math.max(5, Math.round(p.acc / 5) * 5) }) };
+      return { at: [p.lat, p.lon], where: t('placeInside') };
     } catch (e) { console.warn('position:', e.message); }
   }
   return { at: [p.lat, p.lon], where: t('placeHere') };

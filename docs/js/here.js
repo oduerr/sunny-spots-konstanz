@@ -7,7 +7,7 @@ const S = 512, REACH = 500;            // cells of a tile; how far the rays look
 const START = 1, STEP0 = 0.25, GROWTH = 0.004, SUBRAYS = 5, EYE = 1.2; // the same values as in pipeline/horizon.py
 const RAD = Math.PI / 180;
 
-/** Resolves to {lat, lon, acc}; acc = radius in metres. ?at=47.6612,9.1762 in the address: a pretended position, for a try from elsewhere. */
+/** Resolves to {lat, lon, acc}; acc = radius in metres. ?at=47.6605,9.1772 in the address: a pretended position, for a try from elsewhere. */
 export function position(search = globalThis.location?.search) {
   const at = (new URLSearchParams(search).get('at') || '').split(',').map(Number);
   if (at.length === 2 && at.every(Number.isFinite) && Math.abs(at[0]) < 66) return Promise.resolve({ lat: at[0], lon: at[1], acc: 5 });

@@ -871,7 +871,21 @@ def speed(b):
     print("day table:", p.evaluate("(()=>{const t=performance.now();__app.M.day('2027-05-05');return performance.now()-t})()"), "ms; data ready, map ready:", p.evaluate("['data-ready','map-ready'].map(n=>Math.round(performance.getEntriesByName(n)[0].startTime))"), "ms")
 
 
-GROUPS = (near_konzil, tomorrow_noon, filters, keyboard, failures, various, regressions, new_fields, usertest, last_review, polish, view3d, view3d_errors, light, perf, perf_gpu, speed)
+def wide_places(b):
+    """Banks, beaches and parks are larger than the 3D model: the ray must end at a point in the picture."""
+    if STUB: return
+    for name, id_ in (("Am Rheinufer", "w421134128"), ("Strandbad Horn", "w28345369"), ("Schmuggler Bucht", "w169453463")):
+        p = page(b, 390, 844, hash_=f"#v={id_}&d=2026-12-25&t=13:45&3d=1")
+        p.wait_for_function("window.__app.view?.scene?._ray?.length", timeout=60000); p.wait_for_timeout(500)
+        q = p.evaluate("""(()=>{const s=__app.view.scene,[x,y,z]=s._ray[0][0],m=s._matrix(s.view,[0,0]).mvp,
+          w=m[3]*x+m[7]*y+m[11]*z+m[15];
+          return {name:document.querySelector('#v3name').textContent,away:Math.hypot(x-s.center[0],y-s.center[1]),x:(m[0]*x+m[4]*y+m[8]*z+m[12])/w,y:(m[1]*x+m[5]*y+m[9]*z+m[13])/w,
+          far:Math.max(...s.shown.map(p=>Math.hypot(p[0]-s.center[0],p[1]-s.center[1])))}})()""")
+        ok(f"3D: {name}: the ray ends at a place in the picture", q["away"] < 105 and q["far"] < 105 and abs(q["x"]) < 0.95 and abs(q["y"]) < 0.95, q)
+        p.close()
+
+
+GROUPS = (wide_places, near_konzil, tomorrow_noon, filters, keyboard, failures, various, regressions, new_fields, usertest, last_review, polish, view3d, view3d_errors, light, perf, perf_gpu, speed)
 todo = ARGS[1:]
 if not todo:
     run = lambda g: subprocess.Popen([sys.executable, __file__, str(OUT / g), "--browser", BROWSER, *(["--stub"] if STUB else []), g], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)

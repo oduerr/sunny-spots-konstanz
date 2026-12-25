@@ -26,6 +26,7 @@
 
 const Z = 16, S = 512, EARTH = 40075016.686, RAD = Math.PI / 180;
 const N = 768, INNER = 400;             // cells: heights that cast shadows (300 m), cells of the model
+const WIDE = 40;                        // m from the middle to a point: larger places are not shown as a whole
 const LIFT = 1.2;                       // the light is tested at this height, as in the list
 // Quality. In motion: move = share of the pixels per side, fast = one look-up of the shadow and no smoothing,
 // trees = steps to coarser crowns, edges = fine outlines. At rest: still = share of the pixels.
@@ -189,6 +190,11 @@ class Scene {
     this.points = (o.points && o.points.length ? o.points : [[0, 0]]).map(([x, y]) => [x, y, this._ground(x, y)]);
     const m = this.points.reduce((a, p) => [a[0] + p[0], a[1] + p[1], a[2] + p[2]], [0, 0, 0]).map((v) => v / this.points.length);
     this.center = m;
+    // A bank or a beach can be 400 m long, the model is not: the picture shows the points it holds, the one in the middle first.
+    const away = (p) => Math.hypot(p[0] - m[0], p[1] - m[1]);
+    const order = this.points.map((p, i) => [Math.abs(i - (this.points.length - 1) / 2), p]).sort((a, b) => a[0] - b[0]).map((q) => q[1]);
+    if (this.points.some((p) => away(p) >= WIDE)) order.sort((a, b) => away(a) - away(b));
+    this.shown = order.filter((p, i) => !i || away(p) < o.radius * 0.7);
 
     const canvas = this.canvas, gl = this.gl;
     if (o.label) canvas.setAttribute('aria-label', o.label);
@@ -376,7 +382,7 @@ class Scene {
   /** How much the houses hide the terrace from the camera, 0..1. */
   _hidden(eye) {
     let worst = 9;
-    for (const p of this.points) {
+    for (const p of this.shown) {
       const d = [eye[0] - p[0], eye[1] - p[1], eye[2] - p[2] - 1], l = Math.hypot(d[0], d[1]) || 1;
       for (let t = 2; t < Math.min(l, 170); t += 1.2) worst = Math.min(worst, p[2] + 1 + d[2] * t / l - this._height(p[0] + d[0] * t / l, p[1] + d[1] * t / l)[0]);
     }
@@ -408,7 +414,7 @@ class Scene {
     for (let b = 0; b < 360; b += 10) {
       const x = -Math.sin(b * RAD), y = -Math.cos(b * RAD);          // from the terrace to the camera
       let open = 0;
-      for (const p of this.points) {
+      for (const p of this.shown) {
         let free = 1;
         for (let t = 1; t < 120; t += 1) {
           const [h, tree] = this._height(p[0] + x * t, p[1] + y * t);
@@ -421,7 +427,7 @@ class Scene {
         open += free + near / 90;
       }
       // Towards the south the arc stands behind the houses and the sun is in the picture.
-      const score = open / this.points.length + 0.5 * (1 - Math.cos(b * RAD)) / 2;
+      const score = open / this.shown.length + 0.5 * (1 - Math.cos(b * RAD)) / 2;
       if (score > best) { best = score; bearing = b; }
     }
     Object.assign(this.view, { bearing, pitch, tx: 0, ty: 0 });
@@ -430,8 +436,8 @@ class Scene {
 
   /** Distance and height of the target so that the arc and the surroundings of the terrace are in the picture. */
   _fit() {
-    const wide = this.points.some((p) => Math.hypot(p[0] - this.center[0], p[1] - this.center[1]) >= 40);
-    if (!wide || !this._fitTo(this.points)) this._fitTo(this.points.filter((p) => Math.hypot(p[0] - this.center[0], p[1] - this.center[1]) < 40));
+    const near = this.shown.filter((p, i) => !i || Math.hypot(p[0] - this.center[0], p[1] - this.center[1]) < WIDE);
+    if (!this._fitTo(this.shown) && near.length < this.shown.length) this._fitTo(near);
   }
 
   /** True if everything is in the picture. */
@@ -622,7 +628,7 @@ class Scene {
     const seg = [];
     this._hit = null;
     if (el > 0 && state !== 'night') {
-      const order = this.points.map((p, i) => [Math.abs(i - (this.points.length - 1) / 2), p]).sort((a, b) => a[0] - b[0]).map((q) => q[1]);
+      const order = this.shown;
       let from = order[0], t = 0;
       const seen = order.map((p) => ({ p, ...this._march(p, az, el) }));
       if (state === 'sun') from = (seen.find((m) => !m.solid && !m.tree) || seen[0]).p;
@@ -649,7 +655,7 @@ class Scene {
     const white = [255, 255, 255], day = el > -0.5 && state !== 'night', own = STATE[state], ball = this._onArc(az, el);
     const wide = (list, width, color, k) => list.map(([a, b, c, alpha]) => [...a, ...b, ...(color || c).map((v) => v / 255), alpha * k, width]);
     const dot = (p, r, c, alpha, min, kind) => [...p, r, ...c.map((v) => v / 255), alpha, min, kind];
-    const on = this.points.map((p) => [p[0], p[1], p[2] + 0.35]);
+    const on = this.shown.map((p) => [p[0], p[1], p[2] + 0.35]);
     this._fill(this.over.lines, [
       ...wide(this._arc || [], 8, white, 0.75), ...wide(this._arc || [], 5, null, 1),
       ...(day ? [...wide(seg, 4.2, white, 0.5), ...wide(seg, 2.4, null, 1)] : []),

@@ -474,7 +474,8 @@ def polish(b):
             p = page(b, w, h, lang, "#d=2026-12-26&t=11:00", prep=dull); p.wait_for_timeout(300); shot("p3")
             ok(f"P3 {n} weather first", ("Wohl keine Sonne" if de else "Pas de soleil prévu") in p.evaluate(head) and p.locator("#head .cta polygon[fill='#ffc91f']").count() == 0, p.inner_text("#head").replace("\n", " | "))
             p.click("#list .row >> nth=0"); p.wait_for_timeout(900); shot("p3d")
-            p = page(b, w, h, lang, "#d=2026-12-25&t=14:00", prep=dull); p.click("[data-f=open]"); p.wait_for_function("__app.H.done===__app.M.n"); p.wait_for_timeout(900); shot("p5")
+            p = page(b, w, h, lang, "#d=2026-12-25&t=14:00", prep=lambda q: (q.clock.set_fixed_time("2026-12-25T12:15:00Z"), dull(q)))  # the texts of today depend on the clock
+            p.click("[data-f=open]"); p.wait_for_function("__app.H.done===__app.M.n"); p.wait_for_timeout(900); shot("p5")
             r = p.evaluate(rows)
             ok(f"P5 {n} two rows with the filter, honest note", r >= (2 if w > 360 else 1) and ("Feiertag" if de else "férié") in p.inner_text("#note"), f"{r} rows; {p.inner_text('#note')} / {p.inner_text('#head')}".replace("\n", " | "))
             v = p.evaluate(find + "((i,D,v)=>v.name.startsWith('Natur- & Freizeitverein'))")

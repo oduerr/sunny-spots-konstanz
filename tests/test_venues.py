@@ -33,7 +33,7 @@ def test_schema():
         assert v["kind"] in KINDS and v["name"].strip() == v["name"] != "", v
         assert v["pos"] in {"mapped", "checked", "near", "guess"} and 0 <= v["crown"] <= 5, v
         assert w <= v["lon"] <= e and s <= v["lat"] <= n, v
-        assert v["id"].isascii() and re.fullmatch(r"(node|way|relation)/\d+", v["osm"]), v
+        assert v["id"].isascii() and (v["id"].startswith("x") and "osm" not in v or re.fullmatch(r"(node|way|relation)/\d+", v["osm"])), v   # x: added by hand
         assert None not in v.values(), v
     ids = [v["id"] for v in data()["venues"]]
     assert len(ids) == len(set(ids))

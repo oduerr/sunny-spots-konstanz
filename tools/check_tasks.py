@@ -881,6 +881,8 @@ def wide_places(b):
           w=m[3]*x+m[7]*y+m[11]*z+m[15];
           return {name:document.querySelector('#v3name').textContent,away:Math.hypot(x-s.center[0],y-s.center[1]),x:(m[0]*x+m[4]*y+m[8]*z+m[12])/w,y:(m[1]*x+m[5]*y+m[9]*z+m[13])/w,
           far:Math.max(...s.shown.map(p=>Math.hypot(p[0]-s.center[0],p[1]-s.center[1])))}})()""")
+        d = p.evaluate("(()=>{const s=__app.view.scene,[a,b]=s._plumb[0],q=s._onArc(s.lit.az,s.lit.el);return [Math.hypot(a[0]-q[0],a[1]-q[1],a[2]-q[2]),Math.hypot(a[0]-b[0],a[1]-b[1]),a[2]-b[2]]})()")
+        ok(f"3D: {name}: a line goes from the sun straight down", d[0] < 0.01 and d[1] < 0.01 and d[2] > 3, d)
         ok(f"3D: {name}: the ray ends at a place in the picture", q["away"] < 105 and q["far"] < 105 and abs(q["x"]) < 0.95 and abs(q["y"]) < 0.95, q)
         p.close()
 

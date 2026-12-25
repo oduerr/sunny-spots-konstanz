@@ -655,12 +655,17 @@ class Scene {
     const white = [255, 255, 255], day = el > -0.5 && state !== 'night', own = STATE[state], ball = this._onArc(az, el);
     const wide = (list, width, color, k) => list.map(([a, b, c, alpha]) => [...a, ...b, ...(color || c).map((v) => v / 255), alpha * k, width]);
     const dot = (p, r, c, alpha, min, kind) => [...p, r, ...c.map((v) => v / 255), alpha, min, kind];
+    // A thin line from the sun straight down, with a mark at its foot: the arc is in the air and does not lie on the ground.
+    const foot = [ball[0], ball[1], Math.max(this._ground(ball[0], ball[1]), this._height(ball[0], ball[1])[0]) + 0.4];
+    this._plumb = day && ball[2] - foot[2] > 3 ? [[ball, foot, [18, 48, 59], 0.75]] : [];
     const on = this.shown.map((p) => [p[0], p[1], p[2] + 0.35]);
     this._fill(this.over.lines, [
       ...wide(this._arc || [], 8, white, 0.75), ...wide(this._arc || [], 5, null, 1),
+      ...wide(this._plumb, 3, white, 0.6), ...wide(this._plumb, 1.4, null, 1),
       ...(day ? [...wide(seg, 4.2, white, 0.5), ...wide(seg, 2.4, null, 1)] : []),
     ]);
     this._fill(this.over.dots, [
+      ...this._plumb.map(([, p]) => dot(p, 0.8, [18, 48, 59], 0.9, 3.5, 0)),
       ...(day && this._hit ? [dot(this._hit, 2.6, own, 0.55, 13, 1)] : []),
       ...on.map((p) => dot(p, 6, own, 0.3, 20, 1)), ...on.map((p) => dot(p, 0.85, own, 1, 5.5, 0)),
       ...(day ? [dot(ball, 9, [255, 214, 90], 0.75, 34, 1), dot(ball, 2.6, STATE.sun, 1, 10, 2)] : []),

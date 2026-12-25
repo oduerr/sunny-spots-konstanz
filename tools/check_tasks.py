@@ -839,6 +839,7 @@ def light(b):
     # the sheet
     look = "(()=>{const s=document.querySelector('#sheet'),d=document.querySelector('#dock').getBoundingClientRect(),r=s.getBoundingClientRect();return {top:Math.round(r.top),gap:Math.round(d.top-r.bottom),h:s.offsetHeight,t:s.style.transform,i:s.style.height,scroll:document.querySelector('#scroll').scrollTop,cls:s.className}})()"
     grip = lambda: p.locator("#grip").bounding_box()["y"] + 10
+    p.evaluate("Promise.all(document.querySelector('#sheet').getAnimations().map(a=>a.finished.catch(()=>0)))"); p.wait_for_timeout(200)  # the sheet stands still
     p.evaluate("document.querySelector('#scroll').scrollTop=300"); rest = p.evaluate(look)
     g = grip(); p.mouse.move(200, g); p.mouse.down(); p.mouse.move(200, g - 60, steps=5); p.wait_for_timeout(60)
     r = p.evaluate(look); ok("light: the sheet follows the finger", abs(r["top"] - (rest["top"] - 60)) <= 1 and r["gap"] <= 0, (rest, r))
